@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.levykit/ci-cost-check",
+  "title": "Levykit CI Cost Check",
+  "description": "Reads GitHub Actions workflow YAML and reports CI cost risks with paste-ready fixes.",
+  "version": "1.0.0",
+  "websiteUrl": "https://gha-cost-checker.yuramelesh.workers.dev",
+  "repository": {
+    "url": "https://github.com/levykit/ci-cost-check",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://gha-cost-checker.yuramelesh.workers.dev/mcp"
+    }
+  ]
+}
