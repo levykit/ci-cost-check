@@ -1,0 +1,30 @@
+name: Levykit CI Cost Check
+description: Send this repository's GitHub Actions workflows to Levykit CI Cost Check and annotate the findings.
+author: levykit
+branding:
+  icon: alert-triangle
+  color: gray-dark
+inputs:
+  endpoint:
+    description: Free check URL. Change this when the service brand or host changes. It must stay aligned with PUBLIC_FREE_CHECK_URL.
+    required: false
+    default: https://gha-cost-checker.yuramelesh.workers.dev/v1/check/free
+  token:
+    description: Token used to comment on pull requests. Defaults to the workflow token.
+    required: false
+    default: ${{ github.token }}
+  fail-on:
+    description: Fail the step when findings reach this severity. One of none, warning, or high.
+    required: false
+    default: none
+runs:
+  using: composite
+  steps:
+    - name: Check workflow cost
+      shell: bash
+      env:
+        ENDPOINT: ${{ inputs.endpoint }}
+        GITHUB_TOKEN: ${{ inputs.token }}
+        FAIL_ON: ${{ inputs.fail-on }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: node "${{ github.action_path }}/check.mjs"
