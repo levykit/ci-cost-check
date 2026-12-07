@@ -29,6 +29,19 @@ jobs:
 
 Each request sends at most 10 workflow files. A repository with more files uses one free call per batch.
 
+## MCP server
+
+Agents can also call the Streamable HTTP MCP endpoint at `https://gha-cost-checker.yuramelesh.workers.dev/mcp`. It is listed in the official MCP Registry as `io.github.levykit/ci-cost-check`.
+
+Tools:
+
+- `check_workflow_costs` — report CI cost findings in workflow YAML you send (does not change the files)
+- `fix_workflow_costs` — return the YAML with mechanical cost fixes applied
+- `list_cost_rules` — list the 18 rules (free)
+- `list_paid_tools` — list prices and endpoints (free)
+
+The first 3 MCP calls per IP per UTC day are free, shared with this Action's `POST /v1/check/free` endpoint, then $0.005 in USDC on Base via x402. `list_cost_rules` and `list_paid_tools` are always free and do not use that quota. The old tool name `check_github_actions_cost` was removed; there is no alias.
+
 ## License
 
 [MIT](LICENSE)
