@@ -1,5 +1,7 @@
 # Levykit CI Cost Check
 
+[![Levykit CI Cost Check MCP connector – tool definition quality and endpoint health on Glama](https://glama.ai/mcp/connectors/io.github.levykit/ci-cost-check/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.levykit/ci-cost-check)
+
 A GitHub Action for [Levykit CI Cost Check](https://github.com/levykit/ci-cost-check). It sends this repository's `.github/workflows/*.yml` files to the free checker and reports the findings.
 
 The checker does not call GitHub and does not need a token from the workflow files. This action only reads the YAML in the checkout and posts it to a public HTTP endpoint.
